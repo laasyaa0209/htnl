@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="ScamShield AI — Offline-first cybersecurity and scam detection dashboard with Spatial Neo-Glass UI and real-time interactive 3D generative core." />
+  <meta name="theme-color" content="#07080D" />
+  <title>ScamShield AI — Offline Threat &amp; Scam Detection</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <!-- Typography: Space Grotesk (headings), Inter (body/UI), JetBrains Mono (telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Spatial Neo-Glass Stylesheets -->
+  <link rel="stylesheet" href="./src/styles/theme.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body data-state="idle">
+  <!-- Ambient radial mesh backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+  <div class="ambient-orb orb-violet" aria-hidden="true"></div>
+  <div class="ambient-orb orb-state" aria-hidden="true"></div>
+
+  <!-- Top Floating Pill Navigation Bar -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="ScamShield AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--state-accent);">
+            <path d="M12 2.5L4.5 6v5.5c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10V6L12 2.5z"/>
+            <path d="M9 12.2l2.1 2.1 4.1-4.3"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+        <span class="brand-tag">OFFLINE v2.4</span>
+      </a>
+
+      <div class="nav-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">LOCAL ENGINE READY</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmd-open-btn" type="button" aria-label="Open command palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+          </svg>
+          <span class="cmd-label">Search commands…</span>
+          <span class="kbd" id="cmd-kbd">Ctrl K</span>
+        </button>
+
+        <button class="icon-btn" id="privacy-toggle" type="button" aria-pressed="false" aria-label="Toggle privacy redaction mask" title="Privacy Mask (blur sensitive text)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle Dark / Light Mode">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell" id="overview">
+    <!-- Hero Split Section -->
+    <section class="hero" aria-label="Overview">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="status-dot" style="width:6px;height:6px;" aria-hidden="true"></span>
+          <span>100% Client-Side • Zero Cloud Uploads</span>
+        </div>
+
+        <h1 class="hero-title">
+          Neutralize scams<br />
+          <span class="gradient-text">before the click.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Inspect suspicious SMS messages, phishing URLs, emails, and crypto lures directly in your browser. ScamShield’s offline heuristic neural core scores risk in milliseconds—keeping every snippet completely private on your device.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#scanner" class="btn btn-primary magnetic">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4v5c0 5-3.4 8.4-8 9.8C7.4 20.4 4 17 4 12V7l8-4z"/>
+              <path d="M9.5 12l1.8 1.8 3.5-3.6"/>
+            </svg>
+            Launch Threat Scanner
+          </a>
+          <button type="button" class="btn btn-ghost magnetic" id="demo-scan-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Run Live Demo Scan
+          </button>
+        </div>
+
+        <div class="hero-metrics" aria-label="Engine metrics">
+          <div class="hero-metric">
+            <strong id="hero-rules">14</strong>
+            <span>Local Heuristic Vectors</span>
+          </div>
+          <div class="hero-metric">
+            <strong id="hero-latency">0.8 ms</strong>
+            <span>Avg Inspection Time</span>
+          </div>
+          <div class="hero-metric">
+            <strong>0 B</strong>
+            <span>Data Sent Externally</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Full-height 3D Generative Core Stage -->
+      <div class="hero-stage" id="core-stage" aria-label="Interactive 3D generative threat core">
+        <div class="stage-halo" aria-hidden="true"></div>
+        <div class="stage-hint" aria-hidden="true">Drag to orbit • Cursor tilt</div>
+
+        <canvas id="core-canvas" aria-label="Interactive 3D neural shield visualization"></canvas>
+
+        <!-- Graceful CSS-only fallback when WebGL/CDN unavailable or reduced-motion -->
+        <div class="core-fallback" id="core-fallback" aria-hidden="true">
+          <div class="fallback-sphere">
+            <div class="fallback-ring"></div>
+            <div class="fallback-ring r2"></div>
+          </div>
+        </div>
+
+        <!-- Floating Holographic Stat Pills -->
+        <div class="holo-pill p1" aria-hidden="true">
+          <span class="pill-dot"></span>
+          <div>
+            <div class="pill-label">Core State</div>
+            <div class="pill-val" id="holo-state">IDLE / GUARD</div>
+          </div>
+        </div>
+        <div class="holo-pill p2" aria-hidden="true">
+          <span class="pill-dot" style="background: var(--accent-violet-soft); box-shadow: 0 0 10px var(--accent-violet-soft);"></span>
+          <div>
+            <div class="pill-label">Risk Index</div>
+            <div class="pill-val" id="holo-risk">00 / 100</div>
+          </div>
+        </div>
+        <div class="holo-pill p3" aria-hidden="true">
+          <span class="pill-dot" style="background: var(--accent-safe); box-shadow: 0 0 10px var(--accent-safe);"></span>
+          <div>
+            <div class="pill-label">Air-Gap Guard</div>
+            <div class="pill-val" id="holo-privacy">ACTIVE</div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D State Switcher -->
+        <div class="state-switcher" role="group" aria-label="Preview 3D core state">
+          <button class="state-chip active" data-set-state="idle" type="button">Idle</button>
+          <button class="state-chip" data-set-state="analyzing" type="button">Analyze</button>
+          <button class="state-chip" data-set-state="safe" type="button">Safe</button>
+          <button class="state-chip" data-set-state="warning" type="button">Warn</button>
+          <button class="state-chip" data-set-state="alert" type="button">Alert</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Bento Grid -->
+    <section id="scanner" aria-labelledby="grid-heading">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="grid-heading">Threat Intelligence Workspace</h2>
+          <p>Paste any message, URL, or payment request below to watch the offline engine and 3D core react in real time.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="export-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export Report JSON
+        </button>
+      </div>
+
+      <div class="bento-grid">
+        <!-- PRIMARY INTERACTIVE WORKSPACE (8 cols) -->
+        <article class="bento-card col-8 reveal" style="--reveal-delay: 40ms;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">Deep Heuristic Scanner</h3>
+                <div class="card-subtitle">Client-side NLP, lookalike domain, punycode &amp; urgency analyzer</div>
+              </div>
+            </div>
+            <span class="badge violet" id="active-mode-badge">MESSAGE / SMS</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Inspection mode">
+            <button class="mode-tab active" role="tab" aria-selected="true" data-mode="message" type="button">Message / SMS</button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="url" type="button">URL / Domain</button>
+            <button class="mode-tab" role="tab" aria-selected="false" data-mode="crypto" type="button">Crypto / Payment</button>
+          </div>
+
+          <div class="sample-row">
+            <span class="sample-label">TRY SAMPLE:</span>
+            <button class="sample-chip danger" data-sample="bank" type="button">Bank Smishing</button>
+            <button class="sample-chip danger" data-sample="url" type="button">Lookalike URL</button>
+            <button class="sample-chip danger" data-sample="crypto" type="button">Seed Phrase Drain</button>
+            <button class="sample-chip safe" data-sample="legit" type="button">Safe Delivery Alert</button>
+          </div>
+
+          <div class="scanner-input-wrap" id="scanner-box">
+            <div class="scan-laser" aria-hidden="true"></div>
+            <label for="scan-input" class="sr-only">Paste suspicious message, URL, or payment request</label>
+            <textarea
+              id="scan-input"
+              class="redactable"
+              spellcheck="false"
+              placeholder="Paste a suspicious SMS, email snippet, URL (e.g. https://paypa1-security.xyz/verify), or payment prompt..."
+            ></textarea>
+          </div>
+
+          <div class="scanner-toolbar">
+            <div class="toolbar-meta">
+              <span id="char-count">0 chars</span>
+              <span>•</span>
+              <span>Local-only inspection</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-ghost btn-sm" id="clear-btn" type="button">Clear</button>
+              <button class="btn btn-primary btn-sm magnetic" id="analyze-btn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                Analyze Threat
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Verdict & Gauge Output -->
+          <div class="verdict-panel" id="verdict-panel" aria-live="polite">
+            <div class="gauge-box">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score" id="gauge-score">—</span>
+                <span class="gauge-label">Risk Score</span>
+              </div>
+            </div>
+
+            <div class="verdict-details">
+              <div class="verdict-top">
+                <h4 class="verdict-title" id="verdict-title">Awaiting Input</h4>
+                <span class="badge" id="verdict-badge">STANDBY</span>
+              </div>
+              <p class="verdict-summary" id="verdict-summary">
+                Paste text above or choose a sample payload to trigger a full offline scan with animated threat scoring and highlighted risk indicators.
+              </p>
+              <div class="signal-tags" id="signal-tags"></div>
+              <div class="annotated-box redactable" id="annotated-box" hidden></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TELEMETRY & ENGINE STATUS CARD (4 cols) -->
+        <article class="bento-card col-4 reveal" id="telemetry" style="--reveal-delay: 110ms;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">Live Telemetry</h3>
+                <div class="card-subtitle">Real-time local shield counters</div>
+              </div>
+            </div>
+            <span class="badge safe" id="engine-health">AIR-GAP</span>
+          </div>
+
+          <div class="kpi-pair">
+            <div class="kpi-mini">
+              <div class="k-label">Scans Run</div>
+              <div class="k-val" id="kpi-scans">0</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="k-label">Threats Flagged</div>
+              <div class="k-val" id="kpi-threats" style="color: var(--accent-alert);">0</div>
+            </div>
+          </div>
+
+          <div class="sparkline-wrap">
+            <div class="sparkline-head">
+              <span>RISK SCORE TREND</span>
+              <span id="spark-latest" class="mono">IDLE</span>
+            </div>
+            <svg viewBox="0 0 260 68" preserveAspectRatio="none" aria-label="Recent risk scores sparkline">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--state-accent)" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="var(--state-accent)" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path id="spark-area" d="M0,62 L260,62 L260,68 L0,68 Z" fill="url(#sparkFill)"></path>
+              <path id="spark-line" d="M0,62 L260,62" fill="none" stroke="var(--state-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <div class="engine-toggles" aria-label="Heuristic engine modules">
+            <div class="toggle-row">
+              <div>
+                <span>Typosquat &amp; Punycode</span>
+                <small>Detects xn--, homoglyphs &amp; bad TLDs</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-url" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <span>Urgency &amp; Fear NLP</span>
+                <small>Flags countdowns &amp; account threats</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-urgency" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <span>Crypto &amp; OTP Shield</span>
+                <small>Catches seed phrase &amp; wire lures</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-finance" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <span>Strict Sensitivity</span>
+                <small>Boosts risk weights by +20%</small>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-strict" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- SUPPORTING CARD 1: THREAT VECTOR BREAKDOWN (4 cols) -->
+        <article class="bento-card col-4 reveal" style="--reveal-delay: 160ms;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">Vector Breakdown</h3>
+                <div class="card-subtitle">Active scan signal distribution</div>
+              </div>
+            </div>
+            <span class="badge mono" id="vector-badge">0 HITS</span>
+          </div>
+
+          <div class="vector-list" id="vector-list">
+            <div class="vector-item">
+              <div class="vector-head"><strong>URL / Domain Spoofing</strong><span class="mono" data-v-label="url">0%</span></div>
+              <div class="vector-track"><div class="vector-bar" data-v-bar="url" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-alert));"></div></div>
+            </div>
+            <div class="vector-item">
+              <div class="vector-head"><strong>Urgency &amp; Coercion</strong><span class="mono" data-v-label="urgency">0%</span></div>
+              <div class="vector-track"><div class="vector-bar" data-v-bar="urgency" style="background: linear-gradient(90deg, var(--accent-amber), var(--accent-alert));"></div></div>
+            </div>
+            <div class="vector-item">
+              <div class="vector-head"><strong>Credential &amp; OTP Theft</strong><span class="mono" data-v-label="credential">0%</span></div>
+              <div class="vector-track"><div class="vector-bar" data-v-bar="credential" style="background: linear-gradient(90deg, var(--accent-violet), var(--accent-alert));"></div></div>
+            </div>
+            <div class="vector-item">
+              <div class="vector-head"><strong>Payment / Crypto Lure</strong><span class="mono" data-v-label="finance">0%</span></div>
+              <div class="vector-track"><div class="vector-bar" data-v-bar="finance" style="background: linear-gradient(90deg, #8B5CF6, var(--accent-cyan));"></div></div>
+            </div>
+            <div class="vector-item">
+              <div class="vector-head"><strong>Brand Impersonation</strong><span class="mono" data-v-label="brand">0%</span></div>
+              <div class="vector-track"><div class="vector-bar" data-v-bar="brand" style="background: linear-gradient(90deg, var(--accent-safe), var(--accent-amber));"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SUPPORTING CARD 2: MINI 3D ICON & HEURISTIC SIGNATURES (4 cols) -->
+        <article class="bento-card col-4 reveal" style="--reveal-delay: 210ms;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">Signature Matrix</h3>
+                <div class="card-subtitle">Active offline detection rules</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-prism-stage">
+            <div class="prism-cube" aria-hidden="true">
+              <div class="prism-face f1"></div>
+              <div class="prism-face f2"></div>
+              <div class="prism-face f3"></div>
+              <div class="prism-face f4"></div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-weight: 600; font-size: 14px;">Vault Ruleset #2026.12</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Deterministic checks execute locally with zero API latency or telemetry leakage.</div>
+            </div>
+          </div>
+
+          <div class="rule-feed">
+            <div class="rule-item">
+              <div>
+                <code>RULE::HOMOGLYPH_TLD</code>
+                <p>Detects Cyrillic/non-ASCII spoofs, raw IP URLs, `@` redirects &amp; high-risk TLDs.</p>
+              </div>
+              <span class="badge violet">ON</span>
+            </div>
+            <div class="rule-item">
+              <div>
+                <code>RULE::SEED_HARVEST</code>
+                <p>Flags 12/24-word recovery phrases, wallet drainer claims &amp; urgent gift cards.</p>
+              </div>
+              <span class="badge violet">ON</span>
+            </div>
+            <div class="rule-item">
+              <div>
+                <code>RULE::SMISH_COERCION</code>
+                <p>Identifies bank lockouts, suspended parcel fees &amp; artificial 24h deadlines.</p>
+              </div>
+              <span class="badge violet">ON</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SUPPORTING CARD 3: PERSISTED SCAN HISTORY (4 cols) -->
+        <article class="bento-card col-4 reveal" id="history" style="--reveal-delay: 260ms;">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title">Scan History</h3>
+                <div class="card-subtitle">Stored locally in your browser</div>
+              </div>
+            </div>
+            <button class="filter-pill" id="clear-history-btn" type="button" title="Clear local scan history">Clear</button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter history" style="margin-bottom: 12px;">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="threat" type="button">Threats</button>
+            <button class="filter-pill" data-filter="safe" type="button">Safe</button>
+          </div>
+
+          <div class="history-list" id="history-list" aria-live="polite">
+            <div class="empty-state">No scans yet. Run a check to populate your local log.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div>ScamShield AI — Spatial Neo-Glass Demo • All heuristic checks execute locally inside <code>index.html</code>.</div>
+      <div>Note: Heuristic scoring assists judgment; always verify critical alerts directly with the official provider.</div>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Dock (macOS / visionOS style magnification) -->
+  <div class="dock-wrap" aria-label="Quick navigation dock">
+    <nav class="floating-dock" id="floating-dock" aria-label="App mode dock">
+      <a class="dock-item active" href="#overview" data-nav="overview" aria-label="Overview">
+        <span class="dock-tooltip">Overview</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </a>
+      <a class="dock-item" href="#scanner" data-nav="scanner" aria-label="Threat Scanner">
+        <span class="dock-tooltip">Scanner</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L4.5 6v5.5c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10V6L12 2.5z"/><path d="M9 12l2 2 4-4"/></svg>
+      </a>
+      <a class="dock-item" href="#telemetry" data-nav="telemetry" aria-label="Telemetry">
+        <span class="dock-tooltip">Telemetry</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </a>
+      <a class="dock-item" href="#history" data-nav="history" aria-label="Scan History">
+        <span class="dock-tooltip">History</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button class="dock-item" type="button" id="dock-cmd-btn" aria-label="Command Palette">
+        <span class="dock-tooltip">Command (⌘K)</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Command Palette Modal (Cmd+K / Ctrl+K) -->
+  <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-labelledby="cmd-title" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <label for="cmd-input" id="cmd-title" class="sr-only">Command palette search</label>
+        <input id="cmd-input" type="text" placeholder="Type a command, sample scan, or core state…" autocomplete="off" />
+        <button class="filter-pill" id="cmd-close-btn" type="button">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+
+  <!-- Three.js CDN (automatic CSS-3D fallback activates if offline or unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <!-- Modular Application Entry Point -->
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

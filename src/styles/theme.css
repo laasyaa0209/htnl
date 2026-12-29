@@ -1,0 +1,164 @@
+/* =========================================================================
+   1. SPATIAL NEO-GLASS DESIGN SYSTEM — THEME VARIABLES
+   Tweak colors, blur strength, border radii, and motion curves right here.
+   ========================================================================= */
+:root {
+  /* Font families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Physics-inspired spring easing */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout geometry */
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --bento-gap: 20px;
+  --max-w: 1320px;
+
+  /* Dynamic state accent (updated by JS: idle / analyzing / safe / warning / alert) */
+  --state-accent: #00F0FF;
+  --state-accent-rgb: 0, 240, 255;
+  --state-secondary: #7000FF;
+  --state-secondary-rgb: 112, 0, 255;
+  --state-glow: rgba(0, 240, 255, 0.28);
+
+  /* Dark Mode (Default) */
+  --bg-canvas: #07080D;
+  --bg-elevated: #0E1019;
+  --mesh-1: rgba(56, 189, 248, 0.085);
+  --mesh-2: rgba(139, 92, 246, 0.085);
+  --mesh-3: rgba(0, 240, 255, 0.045);
+
+  --surface-glass: rgba(255, 255, 255, 0.032);
+  --surface-glass-strong: rgba(14, 16, 26, 0.74);
+  --surface-glass-hover: rgba(255, 255, 255, 0.055);
+  --surface-input: rgba(5, 7, 13, 0.58);
+  --surface-chip: rgba(255, 255, 255, 0.05);
+
+  --border-rim: rgba(255, 255, 255, 0.085);
+  --border-specular: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #8292AA; /* >= 4.5:1 AA on #07080D */
+  --text-inverse: #06080F;
+
+  --accent-cyan: #00F0FF;
+  --accent-cyan-rgb: 0, 240, 255;
+  --accent-violet: #7000FF;
+  --accent-violet-soft: #A78BFA;
+  --accent-violet-rgb: 112, 0, 255;
+  --accent-alert: #FF3366;
+  --accent-alert-rgb: 255, 51, 102;
+  --accent-amber: #FFB020;
+  --accent-amber-rgb: 255, 176, 32;
+  --accent-safe: #10F4B0;
+  --accent-safe-rgb: 16, 244, 176;
+
+  --blur-glass: 20px;
+  --shadow-card:
+    0 20px 50px -24px rgba(0, 0, 0, 0.78),
+    0 2px 8px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 var(--border-specular);
+  --shadow-float:
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    0 0 0 1px var(--border-rim),
+    inset 0 1px 0 var(--border-specular);
+  --grid-line: rgba(255, 255, 255, 0.025);
+}
+
+/* Adaptive Light Mode */
+[data-theme="light"] {
+  --bg-canvas: #F1F5FB;
+  --bg-elevated: #FFFFFF;
+  --mesh-1: rgba(14, 165, 233, 0.12);
+  --mesh-2: rgba(124, 58, 237, 0.10);
+  --mesh-3: rgba(6, 182, 212, 0.08);
+
+  --surface-glass: rgba(255, 255, 255, 0.68);
+  --surface-glass-strong: rgba(255, 255, 255, 0.86);
+  --surface-glass-hover: rgba(255, 255, 255, 0.85);
+  --surface-input: rgba(241, 245, 249, 0.85);
+  --surface-chip: rgba(15, 23, 42, 0.05);
+
+  --border-rim: rgba(15, 23, 42, 0.09);
+  --border-specular: rgba(255, 255, 255, 0.92);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-inverse: #F8FAFC;
+
+  --accent-cyan: #0284C7;
+  --accent-cyan-rgb: 2, 132, 199;
+  --accent-violet: #6D28D9;
+  --accent-violet-soft: #6D28D9;
+  --accent-violet-rgb: 109, 40, 217;
+  --accent-alert: #E11D48;
+  --accent-alert-rgb: 225, 29, 72;
+  --accent-amber: #B45309;
+  --accent-amber-rgb: 180, 83, 9;
+  --accent-safe: #047857;
+  --accent-safe-rgb: 4, 120, 87;
+
+  --state-accent: #0284C7;
+  --state-accent-rgb: 2, 132, 199;
+  --state-secondary: #6D28D9;
+  --state-secondary-rgb: 109, 40, 217;
+  --state-glow: rgba(2, 132, 199, 0.22);
+
+  --shadow-card:
+    0 18px 40px -24px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 var(--border-specular);
+  --shadow-float:
+    0 20px 52px -18px rgba(15, 23, 42, 0.20),
+    0 0 0 1px var(--border-rim),
+    inset 0 1px 0 var(--border-specular);
+  --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+/* Dynamic App State Theme Accents */
+body[data-state="idle"] {
+  --state-accent: var(--accent-cyan);
+  --state-accent-rgb: var(--accent-cyan-rgb);
+  --state-secondary: var(--accent-violet);
+  --state-secondary-rgb: var(--accent-violet-rgb);
+  --state-glow: rgba(var(--accent-cyan-rgb), 0.28);
+}
+body[data-state="analyzing"] {
+  --state-accent: #8B5CF6;
+  --state-accent-rgb: 139, 92, 246;
+  --state-secondary: var(--accent-cyan);
+  --state-secondary-rgb: var(--accent-cyan-rgb);
+  --state-glow: rgba(139, 92, 246, 0.36);
+}
+body[data-state="safe"] {
+  --state-accent: var(--accent-safe);
+  --state-accent-rgb: var(--accent-safe-rgb);
+  --state-secondary: var(--accent-cyan);
+  --state-secondary-rgb: var(--accent-cyan-rgb);
+  --state-glow: rgba(var(--accent-safe-rgb), 0.32);
+}
+body[data-state="warning"] {
+  --state-accent: var(--accent-amber);
+  --state-accent-rgb: var(--accent-amber-rgb);
+  --state-secondary: var(--accent-alert);
+  --state-secondary-rgb: var(--accent-alert-rgb);
+  --state-glow: rgba(var(--accent-amber-rgb), 0.32);
+}
+body[data-state="alert"] {
+  --state-accent: var(--accent-alert);
+  --state-accent-rgb: var(--accent-alert-rgb);
+  --state-secondary: #FF7A00;
+  --state-secondary-rgb: 255, 122, 0;
+  --state-glow: rgba(var(--accent-alert-rgb), 0.38);
+}
+
