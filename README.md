@@ -24,7 +24,11 @@ Zero build step required—push straight to GitHub to host on **GitHub Pages**.
 │       ├── engine.js           # Local heuristic scam/phishing analyzer & highlighter
 │       ├── core3d.js           # Three.js simplex-noise shader, orbit controls & fallback
 │       ├── ui.js               # Theme, privacy mask, gauge, sparkline, history, Cmd+K
+│       ├── supabase.js         # Optional Supabase Cloud Sync client (RLS-protected)
 │       └── main.js             # Entry point, motion choreography & scroll spy
+├── supabase/
+│   └── migrations/
+│       └── 20261229_create_scamshield_scans_table.sql  # Database schema & RLS policies
 ├── .gitignore
 ├── .nojekyll                   # Disables Jekyll so assets/src serve directly
 ├── index.html                  # Semantic HTML5 shell
@@ -38,6 +42,14 @@ Zero build step required—push straight to GitHub to host on **GitHub Pages**.
 - **Interactive 3D Generative Core:** Custom GLSL Ashima 3D Simplex Noise icosahedron with Fresnel iridescence, wireframe shell, orbital rings, 220 neural particles, drag-to-orbit inertia, cursor parallax, and dynamic state shockwaves (`idle`, `analyzing`, `safe`, `warning`, `alert`).
 - **Offline / Accessibility Safeguards:** Automatically clamps `devicePixelRatio` to `2`, pauses rendering when hidden/offscreen, handles WebGL context loss, and swaps to a pure CSS-3D fallback orb if WebGL/CDN is unavailable or `prefers-reduced-motion` is enabled.
 - **Privacy & Productivity:** Dark/Light Mode toggle, Privacy Redaction Mask (blurs sensitive text until hovered), `Cmd+K` / `Ctrl+K` Command Palette, `localStorage` scan history, and JSON report export.
+
+## Supabase Cloud Sync
+
+ScamShield AI works offline-first using `localStorage` and also connects to **Supabase** (`public.scans`) using the public publishable key in [`src/js/config.js`](src/js/config.js) (`SUPABASE_CONFIG`).
+
+- Toggle **Supabase Cloud Sync** anytime inside the **Live Telemetry** card.
+- When **Privacy Mask** is enabled, snippet text is redacted client-side before sending to Supabase.
+- Row Level Security (`supabase/migrations/20261229_create_scamshield_scans_table.sql`) allows anonymous write-only scan telemetry (`INSERT` only; `user_id IS NULL`) while scoping reads/updates/deletes strictly to authenticated owners (`auth.uid() = user_id`).
 
 ## Customization
 

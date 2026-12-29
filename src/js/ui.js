@@ -4,8 +4,9 @@
  * SVG risk gauge, telemetry sparkline, localStorage history, and Cmd+K palette.
  */
 
-import { CONFIG_3D, STORAGE_KEY, THEME_KEY, REDUCED_MOTION, SAMPLES } from './config.js';
+import { CONFIG_3D, STORAGE_KEY, THEME_KEY, CLOUD_SYNC_KEY, REDUCED_MOTION, SAMPLES } from './config.js';
 import { escapeHtml, highlightText, analyzePayload } from './engine.js';
+import { checkSupabaseHealth, saveScanToCloud } from './supabase.js';
 
 export function createUI() {
   const $ = (sel) => document.querySelector(sel);
@@ -59,7 +60,9 @@ export function createUI() {
     optUrl: $('#opt-url'),
     optUrgency: $('#opt-urgency'),
     optFinance: $('#opt-finance'),
-    optStrict: $('#opt-strict')
+    optStrict: $('#opt-strict'),
+    optCloud: $('#opt-cloud'),
+    engineHealth: $('#engine-health')
   };
 
   let currentState = 'idle';
@@ -250,6 +253,26 @@ export function createUI() {
     });
   }
 
+  function setHealthBadge(text, variant = 'safe') {
+    if (!dom.engineHealth) return;
+    dom.engineHealth.className = `badge ${variant}`;
+    dom.engineHealth.textContent = text;
+  }
+
+  async function refreshCloudStatus() {
+    if (!dom.optCloud || !dom.optCloud.checked) {
+      setHealthBadge('LOCAL ONLY', 'violet');
+      return;
+    }
+    setHealthBadge('CHECKING…', 'violet');
+    const health = await checkSupabaseHealth();
+    if (health.ok) {
+      setHealthBadge('CLOUD LIVE', 'safe');
+    } else {
+      setHealthBadge('OFFLINE', 'warning');
+    }
+  }
+
   function runScan(forcedText = null, forcedMode = null) {
     if (isScanning) return;
     if (forcedMode) setMode(forcedMode);
@@ -294,6 +317,21 @@ export function createUI() {
             ? `Caution: Suspicious score ${report.score}/100`
             : `Clean: Low risk score ${report.score}/100`
       );
+
+      // Optional Supabase Cloud Sync (redacts text when Privacy Mask is ON)
+      if (dom.optCloud && dom.optCloud.checked) {
+        const privacyMask = dom.body.classList.contains('privacy-mask');
+        saveScanToCloud(report, { privacyMask }).then((res) => {
+          if (res.ok) {
+            setHealthBadge('SYNCED', 'safe');
+          } else if (res.offline) {
+            setHealthBadge('OFFLINE', 'warning');
+          } else {
+            setHealthBadge('SYNC ERR', 'alert');
+            console.warn('[ScamShield] Supabase sync failed:', res.error);
+          }
+        });
+      }
     }, delay);
   }
 
@@ -469,6 +507,20 @@ export function createUI() {
     });
 
     renderTelemetryAndHistory();
+
+    // Restore Cloud Sync preference and ping Supabase health endpoint
+    if (dom.optCloud) {
+      const savedSync = (() => {
+        try { return localStorage.getItem(CLOUD_SYNC_KEY); } catch (_) { return null; }
+      })();
+      if (savedSync !== null) dom.optCloud.checked = savedSync === 'true';
+      dom.optCloud.addEventListener('change', () => {
+        try { localStorage.setItem(CLOUD_SYNC_KEY, String(dom.optCloud.checked)); } catch (_) {}
+        refreshCloudStatus();
+        showToast(dom.optCloud.checked ? 'Supabase Cloud Sync enabled' : 'Local-only mode enabled');
+      });
+      refreshCloudStatus();
+    }
   }
 
   function attachCore(controller) {

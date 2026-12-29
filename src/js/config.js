@@ -25,6 +25,17 @@ export const CONFIG_3D = {
 
 export const STORAGE_KEY = 'scamshield_ai_history_v1';
 export const THEME_KEY = 'scamshield_ai_theme_v1';
+export const CLOUD_SYNC_KEY = 'scamshield_ai_cloud_sync_v1';
+export const CLIENT_ID_KEY = 'scamshield_ai_client_id_v1';
+
+/**
+ * Supabase client configuration (safe for public browser / GitHub Pages use).
+ * Protected by Row Level Security — never put a secret/service_role key here.
+ */
+export const SUPABASE_CONFIG = {
+  url: 'https://vbfyyrxcjxsglvwhqhfj.supabase.co',
+  publishableKey: 'sb_publishable_T9l1d2rpJkm2jCTlvnSsow_KYrfbEmv'
+};
 
 export const REDUCED_MOTION =
   typeof window !== 'undefined' &&
